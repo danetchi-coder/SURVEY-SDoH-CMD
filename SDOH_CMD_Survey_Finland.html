@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Determinants of Cardiometabolic Health – Foreign-Origin Ethnic Groups in Finland</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1a73e8;
+    --blue-light: #e8f0fe;
+    --blue-dark: #1558b0;
+    --red: #d93025;
+    --green: #1e8e3e;
+    --gray-text: #3c4043;
+    --gray-sub: #5f6368;
+    --gray-border: #dadce0;
+    --gray-bg: #f0f4f9;
+    --white: #ffffff;
+    --accent: #0f5132;
+    --header-top: #1a73e8;
+  }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--gray-bg);
+    color: var(--gray-text);
+    min-height: 100vh;
+    padding: 28px 16px 72px;
+  }
+
+  .form-container { max-width: 700px; margin: 0 auto; }
+
+  /* ── HEADER ── */
+  .header-card {
+    background: var(--white);
+    border-radius: 8px;
+    border-top: 10px solid var(--header-top);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.1);
+    padding: 28px 28px 24px;
+    margin-bottom: 10px;
+  }
+
+  .study-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .study-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--blue);
+    border-radius: 50%;
+  }
+
+  .header-card h1 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #202124;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .header-card h1 .highlight {
+    color: var(--blue);
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-sub);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .header-divider {
+    height: 1px;
+    background: var(--gray-border);
+    margin: 16px 0;
+  }
+
+  .header-card p {
+    font-size: 13.5px;
+    color: var(--gray-sub);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .header-card p:last-child { margin-bottom: 0; }
+
+  .pi-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gray-border);
+    font-size: 12.5px;
+    color: var(--gray-sub);
+  }
+
+  .pi-row a { color: var(--blue); text-decoration: none; }
+  .pi-row a:hover { text-decoration: underline; }
+
+  /* ── REQUIRED NOTE ── */
+  .required-note {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 10px 24px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--gray-sub);
+  }
+  .required-note span { color: var(--red); font-weight: 500; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 12px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .progress-bg {
+    flex: 1;
+    height: 5px;
+    background: #e8eaed;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .progress-pct {
+    font-size: 12.5px;
+    color: var(--gray-sub);
+    min-width: 76px;
+    text-align: right;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    padding: 18px 24px 14px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--blue);
+  }
+
+  .section-card h2 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 3px;
+  }
+
+  .section-card p {
+    font-size: 13px;
+    color: var(--gray-sub);
+    line-height: 1.5;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.07);
+    padding: 22px 24px;
+    margin-bottom: 10px;
+    border-left: 3px solid transparent;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .question-card:focus-within {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 2px 10px rgba(26,115,232,0.18);
+    border-left-color: var(--blue);
+  }
+
+  .question-card.error { border-left-color: var(--red) !important; }
+
+  .q-num {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #9aa0a6;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+
+  .q-label {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #202124;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .q-label .req { color: var(--red); margin-left: 2px; }
+
+  /* ── INPUTS ── */
+  textarea, input[type="text"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--gray-border);
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #202124;
+    background: transparent;
+    padding: 4px 0 6px;
+    transition: border-color 0.2s;
+    line-height: 1.55;
+  }
+
+  textarea { resize: vertical; min-height: 78px; }
+  textarea:focus, input[type="text"]:focus { border-bottom: 2px solid var(--blue); }
+  textarea::placeholder, input[type="text"]::placeholder { color: #9aa0a6; }
+
+  /* ── OPTIONS ── */
+  .options-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .opt:hover { background: var(--blue-light); }
+
+  .opt input[type="radio"], .opt input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .opt span {
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  /* ── SCALE ── */
+  .scale-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+  .scale-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--gray-sub);
+  }
+
+  .scale-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .scale-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .scale-item span { font-size: 12px; color: var(--gray-sub); }
+  .scale-item input[type="radio"] { accent-color: var(--blue); width: 16px; height: 16px; cursor: pointer; }
+
+  /* ── SELECT ── */
+  select {
+    border: 1px solid var(--gray-border);
+    border-radius: 4px;
+    padding: 8px 32px 8px 12px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    color: #202124;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%235f6368' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 8px center;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    min-width: 220px;
+    transition: border-color 0.2s;
+  }
+  select:focus { border-color: var(--blue); }
+
+  /* ── ACTIONS ── */
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding: 0 4px;
+  }
+
+  .btn-submit {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 11px 32px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.25px;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .btn-submit:hover { background: var(--blue-dark); box-shadow: 0 1px 5px rgba(26,115,232,0.45); }
+
+  .btn-clear {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    padding: 10px 6px;
+    transition: color 0.2s;
+  }
+  .btn-clear:hover { color: var(--blue-dark); text-decoration: underline; }
+
+  /* ── THANK YOU ── */
+  .thankyou-card {
+    display: none;
+    background: var(--white);
+    border-radius: 8px;
+    border-top: 10px solid var(--green);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+    padding: 44px 32px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .thankyou-card .icon { font-size: 52px; margin-bottom: 18px; }
+  .thankyou-card h2 { font-family: 'Google Sans', sans-serif; font-size: 24px; color: #202124; margin-bottom: 12px; }
+  .thankyou-card p { font-size: 14px; color: var(--gray-sub); line-height: 1.7; max-width: 480px; margin: 0 auto; }
+  .thankyou-card .btn-another {
+    margin-top: 24px;
+    display: inline-block;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 26px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .thankyou-card .btn-another:hover { background: var(--blue-dark); }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .question-card.error .error-msg { display: block; }
+
+  /* ── RESEARCHER PANEL ── */
+  .researcher-panel {
+    background: var(--white);
+    border-radius: 8px;
+    border-left: 4px solid #1e8e3e;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    padding: 18px 24px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .researcher-panel .rp-left { display: flex; flex-direction: column; gap: 3px; }
+  .researcher-panel .rp-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e8e3e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .researcher-panel .rp-count {
+    font-size: 12.5px;
+    color: var(--gray-sub);
+  }
+  .researcher-panel .rp-count strong { color: #202124; }
+
+  .btn-download {
+    background: #1e8e3e;
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 9px 20px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.2s;
+  }
+  .btn-download:hover { background: #166d30; }
+  .btn-download:disabled { background: #9aa0a6; cursor: not-allowed; }
+
+  .btn-clear-all {
+    background: none;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    color: var(--gray-sub);
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-clear-all:hover { border-color: var(--red); color: var(--red); }
+
+  @media (max-width: 520px) {
+    .header-card h1 { font-size: 18px; }
+    .scale-item span { font-size: 10px; }
+    select { min-width: 160px; }
+  }
+</style>
+</head>
+<body>
+<div class="form-container" id="formContainer">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header-card">
+    <div class="study-badge">Research Study · University of Eastern Finland</div>
+    <h1>Social Determinants of Cardiometabolic Health Among <span class="highlight">Foreign-Origin Ethnic Groups in Finland</span></h1>
+    <div class="header-subtitle">A QUALITATIVE HEALTH SURVEY</div>
+
+    <div class="header-divider"></div>
+
+    <p><strong>Purpose:</strong> This survey explores how social, cultural, economic, and structural determinants shape migrants' knowledge, perceptions, behaviours, and outcomes with respect to the prevention and treatment of cardiometabolic diseases (CMDs) in Finland.</p>
+    <p>Your participation is voluntary and all responses are <strong>strictly confidential</strong>. Information will be used solely for research purposes. Please answer as openly and honestly as possible.</p>
+
+    <div class="pi-row">
+      📧 <strong>Principal Investigator of study:</strong>&nbsp; Daniel T. Etchi &nbsp;|&nbsp;
+      <strong>Contact:</strong> <a href="mailto:danet@uef.fi">danet@uef.fi</a> &nbsp;|&nbsp;
+      <strong>Affiliate:</strong> THL / University of Eastern Finland
+    </div>
+  </div>
+
+  <!-- Researcher Panel -->
+  <div class="researcher-panel" id="researcherPanel">
+    <div class="rp-left">
+      <div class="rp-title">🔬 Researcher Controls</div>
+      <div class="rp-count">Responses collected: <strong id="responseCount">0</strong></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-download" id="btnDownload" onclick="downloadCSV()" disabled>⬇ Download CSV</button>
+      <button class="btn-clear-all" onclick="clearAllResponses()">Clear all data</button>
+    </div>
+  </div>
+
+  <div class="required-note"><span>*</span>&nbsp; Required question</div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-pct" id="progressPct">0 of 10 sections</div>
+  </div>
+
+  <form id="surveyForm" novalidate>
+
+    <!-- ══ SECTION 1 ══ -->
+    <div class="section-card">
+      <h2>Section 1 &mdash; Introduction &amp; Rapport Building</h2>
+      <p>Help us understand your background and how long you have been in Finland.</p>
+    </div>
+
+    <div class="question-card" data-q="q1">
+      <div class="q-num">Question 1</div>
+      <div class="q-label">Can you tell us a little about yourself and how long you have lived in Finland? <span class="req">*</span></div>
+      <textarea name="q1" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q2">
+      <div class="q-num">Question 2</div>
+      <div class="q-label">How long have you been living in Finland? <span class="req">*</span></div>
+      <div class="options-list">
+        <label class="opt"><input type="radio" name="q2" value="Less than 1 year" required><span>Less than 1 year</span></label>
+        <label class="opt"><input type="radio" name="q2" value="1–3 years"><span>1–3 years</span></label>
+        <label class="opt"><input type="radio" name="q2" value="4–7 years"><span>4–7 years</span></label>
+        <label class="opt"><input type="radio" name="q2" value="8–15 years"><span>8–15 years</span></label>
+        <label class="opt"><input type="radio" name="q2" value="More than 15 years"><span>More than 15 years</span></label>
+      </div>
+      <div class="error-msg">Please select an option.</div>
+    </div>
+
+    <div class="question-card" data-q="q3">
+      <div class="q-num">Question 3</div>
+      <div class="q-label">What was your life like before coming to Finland?</div>
+      <textarea name="q3" placeholder="Your answer…"></textarea>
+    </div>
+
+    <!-- ══ SECTION 2 ══ -->
+    <div class="section-card">
+      <h2>Section 2 &mdash; Migration &amp; Social Context</h2>
+      <p>Structural determinants — work, income, housing, and social environment.</p>
+    </div>
+
+    <div class="question-card" data-q="q4">
+      <div class="q-num">Question 4</div>
+      <div class="q-label">How has your life changed since moving to Finland? <span class="req">*</span></div>
+      <textarea name="q4" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q5">
+      <div class="q-num">Question 5</div>
+      <div class="q-label">How have work, income, or housing conditions affected your daily life and health?</div>
+      <textarea name="q5" placeholder="Your answer…"></textarea>
+    </div>
+
+    <div class="question-card" data-q="q6">
+      <div class="q-num">Question 6</div>
+      <div class="q-label">Which of the following have you experienced in Finland? <em>(Select all that apply)</em></div>
+      <div class="options-list">
+        <label class="opt"><input type="checkbox" name="q6" value="Unemployment or underemployment"><span>Unemployment or underemployment</span></label>
+        <label class="opt"><input type="checkbox" name="q6" value="Housing instability"><span>Housing instability</span></label>
+        <label class="opt"><input type="checkbox" name="q6" value="Language barriers"><span>Language barriers</span></label>
+        <label class="opt"><input type="checkbox" name="q6" value="Financial hardship"><span>Financial hardship</span></label>
+        <label class="opt"><input type="checkbox" name="q6" value="Social isolation or loneliness"><span>Social isolation or loneliness</span></label>
+        <label class="opt"><input type="checkbox" name="q6" value="Lack of social support networks"><span>Lack of social support networks</span></label>
+        <label class="opt"><input type="checkbox" name="q6" value="None of the above"><span>None of the above</span></label>
+      </div>
+    </div>
+
+    <div class="question-card" data-q="q7">
+      <div class="q-num">Question 7</div>
+      <div class="q-label">What challenges or opportunities have you experienced in Finland related to your social or economic situation?</div>
+      <textarea name="q7" placeholder="Your answer…"></textarea>
+    </div>
+
+    <!-- ══ SECTION 3 ══ -->
+    <div class="section-card">
+      <h2>Section 3 &mdash; Knowledge of Cardiometabolic Health</h2>
+      <p>Understanding of diabetes, hypertension, and heart disease.</p>
+    </div>
+
+    <div class="question-card" data-q="q8">
+      <div class="q-num">Question 8</div>
+      <div class="q-label">What comes to mind when you hear terms like <em>diabetes</em>, <em>high blood pressure</em>, or <em>heart disease</em>? <span class="req">*</span></div>
+      <textarea name="q8" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q9">
+      <div class="q-num">Question 9</div>
+      <div class="q-label">Where do you usually get information about health and disease prevention? <em>(Select all that apply)</em></div>
+      <div class="options-list">
+        <label class="opt"><input type="checkbox" name="q9" value="Healthcare professionals"><span>Healthcare professionals (doctors, nurses)</span></label>
+        <label class="opt"><input type="checkbox" name="q9" value="Family or friends"><span>Family or friends</span></label>
+        <label class="opt"><input type="checkbox" name="q9" value="Internet or social media"><span>Internet / social media</span></label>
+        <label class="opt"><input type="checkbox" name="q9" value="Community organisations"><span>Community organisations</span></label>
+        <label class="opt"><input type="checkbox" name="q9" value="Religious institutions"><span>Religious institutions</span></label>
+        <label class="opt"><input type="checkbox" name="q9" value="TV or radio"><span>Television / radio</span></label>
+        <label class="opt"><input type="checkbox" name="q9" value="Other"><span>Other</span></label>
+      </div>
+    </div>
+
+    <!-- ══ SECTION 4 ══ -->
+    <div class="section-card">
+      <h2>Section 4 &mdash; Attitudes &amp; Beliefs About Health Promotion</h2>
+    </div>
+
+    <div class="question-card" data-q="q10">
+      <div class="q-num">Question 10</div>
+      <div class="q-label">What does <em>"being healthy"</em> mean to you? <span class="req">*</span></div>
+      <textarea name="q10" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q11">
+      <div class="q-num">Question 11</div>
+      <div class="q-label">How important is it for you to take steps to prevent illness? <span class="req">*</span></div>
+      <div class="scale-wrap">
+        <div class="scale-ends"><span>Not at all important</span><span>Extremely important</span></div>
+        <div class="scale-row">
+          <div class="scale-item"><input type="radio" name="q11" value="1" required><span>1</span></div>
+          <div class="scale-item"><input type="radio" name="q11" value="2"><span>2</span></div>
+          <div class="scale-item"><input type="radio" name="q11" value="3"><span>3</span></div>
+          <div class="scale-item"><input type="radio" name="q11" value="4"><span>4</span></div>
+          <div class="scale-item"><input type="radio" name="q11" value="5"><span>5</span></div>
+        </div>
+      </div>
+      <div class="error-msg">Please select a rating.</div>
+    </div>
+
+    <div class="question-card" data-q="q12">
+      <div class="q-num">Question 12</div>
+      <div class="q-label">What motivates or discourages you from engaging in healthy behaviours?</div>
+      <textarea name="q12" placeholder="Your answer…"></textarea>
+    </div>
+
+    <!-- ══ SECTION 5 ══ -->
+    <div class="section-card">
+      <h2>Section 5 &mdash; Lifestyle Behaviours &amp; Environmental Influences</h2>
+      <p>Intermediary determinants — diet, physical activity, and the environment.</p>
+    </div>
+
+    <div class="question-card" data-q="q13">
+      <div class="q-num">Question 13</div>
+      <div class="q-label">How have your eating habits changed since moving to Finland? <span class="req">*</span></div>
+      <div class="options-list">
+        <label class="opt"><input type="radio" name="q13" value="Significantly improved" required><span>Significantly improved</span></label>
+        <label class="opt"><input type="radio" name="q13" value="Slightly improved"><span>Slightly improved</span></label>
+        <label class="opt"><input type="radio" name="q13" value="No noticeable change"><span>No noticeable change</span></label>
+        <label class="opt"><input type="radio" name="q13" value="Slightly worsened"><span>Slightly worsened</span></label>
+        <label class="opt"><input type="radio" name="q13" value="Significantly worsened"><span>Significantly worsened</span></label>
+      </div>
+      <div class="error-msg">Please select an option.</div>
+    </div>
+
+    <div class="question-card" data-q="q14">
+      <div class="q-num">Question 14</div>
+      <div class="q-label">What makes it easier or harder to eat healthy foods in Finland?</div>
+      <textarea name="q14" placeholder="Your answer…"></textarea>
+    </div>
+
+    <div class="question-card" data-q="q15">
+      <div class="q-num">Question 15</div>
+      <div class="q-label">How do you feel about physical activity in your daily life? <span class="req">*</span></div>
+      <div class="options-list">
+        <label class="opt"><input type="radio" name="q15" value="Very active – I exercise regularly" required><span>Very active – I exercise regularly</span></label>
+        <label class="opt"><input type="radio" name="q15" value="Moderately active"><span>Moderately active</span></label>
+        <label class="opt"><input type="radio" name="q15" value="Slightly active"><span>Slightly active</span></label>
+        <label class="opt"><input type="radio" name="q15" value="Mostly sedentary"><span>Mostly sedentary</span></label>
+      </div>
+      <div class="error-msg">Please select an option.</div>
+    </div>
+
+    <div class="question-card" data-q="q16">
+      <div class="q-num">Question 16</div>
+      <div class="q-label">Are there environmental or social factors that affect your ability to be physically active?</div>
+      <textarea name="q16" placeholder="e.g. weather, safety concerns, access to facilities, cost…"></textarea>
+    </div>
+
+    <!-- ══ SECTION 6 ══ -->
+    <div class="section-card">
+      <h2>Section 6 &mdash; Stress, Psychosocial Factors &amp; Discrimination</h2>
+    </div>
+
+    <div class="question-card" data-q="q17">
+      <div class="q-num">Question 17</div>
+      <div class="q-label">How does stress affect your health? <span class="req">*</span></div>
+      <textarea name="q17" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q18">
+      <div class="q-num">Question 18</div>
+      <div class="q-label">Have you experienced discrimination or exclusion in Finland?</div>
+      <div class="options-list">
+        <label class="opt"><input type="radio" name="q18" value="Yes, frequently"><span>Yes, frequently</span></label>
+        <label class="opt"><input type="radio" name="q18" value="Yes, occasionally"><span>Yes, occasionally</span></label>
+        <label class="opt"><input type="radio" name="q18" value="Rarely"><span>Rarely</span></label>
+        <label class="opt"><input type="radio" name="q18" value="No"><span>No</span></label>
+        <label class="opt"><input type="radio" name="q18" value="Prefer not to say"><span>Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <div class="question-card" data-q="q19">
+      <div class="q-num">Question 19</div>
+      <div class="q-label">If you have experienced discrimination, how has it influenced your health or well-being?</div>
+      <textarea name="q19" placeholder="Leave blank if not applicable."></textarea>
+    </div>
+
+    <!-- ══ SECTION 7 ══ -->
+    <div class="section-card">
+      <h2>Section 7 &mdash; Cultural &amp; Community Influences</h2>
+    </div>
+
+    <div class="question-card" data-q="q20">
+      <div class="q-num">Question 20</div>
+      <div class="q-label">How do your cultural beliefs or family traditions influence your health behaviours? <span class="req">*</span></div>
+      <textarea name="q20" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q21">
+      <div class="q-num">Question 21</div>
+      <div class="q-label">Are there community expectations that shape how you think about illness or prevention?</div>
+      <textarea name="q21" placeholder="Your answer…"></textarea>
+    </div>
+
+    <!-- ══ SECTION 8 ══ -->
+    <div class="section-card">
+      <h2>Section 8 &mdash; Healthcare Access &amp; Structural Barriers</h2>
+    </div>
+
+    <div class="question-card" data-q="q22">
+      <div class="q-num">Question 22</div>
+      <div class="q-label">What has your experience been like accessing healthcare in Finland? <span class="req">*</span></div>
+      <textarea name="q22" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q23">
+      <div class="q-num">Question 23</div>
+      <div class="q-label">How would you rate your overall experience with healthcare in Finland? <span class="req">*</span></div>
+      <div class="scale-wrap">
+        <div class="scale-ends"><span>Very poor</span><span>Excellent</span></div>
+        <div class="scale-row">
+          <div class="scale-item"><input type="radio" name="q23" value="1" required><span>1</span></div>
+          <div class="scale-item"><input type="radio" name="q23" value="2"><span>2</span></div>
+          <div class="scale-item"><input type="radio" name="q23" value="3"><span>3</span></div>
+          <div class="scale-item"><input type="radio" name="q23" value="4"><span>4</span></div>
+          <div class="scale-item"><input type="radio" name="q23" value="5"><span>5</span></div>
+        </div>
+      </div>
+      <div class="error-msg">Please select a rating.</div>
+    </div>
+
+    <div class="question-card" data-q="q24">
+      <div class="q-num">Question 24</div>
+      <div class="q-label">What makes it easier or more difficult to use preventive health services?</div>
+      <textarea name="q24" placeholder="Your answer…"></textarea>
+    </div>
+
+    <div class="question-card" data-q="q25">
+      <div class="q-num">Question 25</div>
+      <div class="q-label">How comfortable do you feel discussing health concerns with healthcare professionals? <span class="req">*</span></div>
+      <div class="options-list">
+        <label class="opt"><input type="radio" name="q25" value="Very comfortable" required><span>Very comfortable</span></label>
+        <label class="opt"><input type="radio" name="q25" value="Somewhat comfortable"><span>Somewhat comfortable</span></label>
+        <label class="opt"><input type="radio" name="q25" value="Neutral"><span>Neutral</span></label>
+        <label class="opt"><input type="radio" name="q25" value="Somewhat uncomfortable"><span>Somewhat uncomfortable</span></label>
+        <label class="opt"><input type="radio" name="q25" value="Very uncomfortable"><span>Very uncomfortable</span></label>
+      </div>
+      <div class="error-msg">Please select an option.</div>
+    </div>
+
+    <!-- ══ SECTION 9 ══ -->
+    <div class="section-card">
+      <h2>Section 9 &mdash; Recommendations</h2>
+      <p>Your insights will help shape health policies and services for migrant communities.</p>
+    </div>
+
+    <div class="question-card" data-q="q26">
+      <div class="q-num">Question 26</div>
+      <div class="q-label">What would help people from your community maintain better cardiometabolic health? <span class="req">*</span></div>
+      <textarea name="q26" placeholder="Your answer…" required></textarea>
+      <div class="error-msg">This field is required.</div>
+    </div>
+
+    <div class="question-card" data-q="q27">
+      <div class="q-num">Question 27</div>
+      <div class="q-label">What should healthcare providers or policymakers understand about the challenges migrants face?</div>
+      <textarea name="q27" placeholder="Your answer…"></textarea>
+    </div>
+
+    <!-- ══ SECTION 10 ══ -->
+    <div class="section-card">
+      <h2>Section 10 &mdash; Closing</h2>
+    </div>
+
+    <div class="question-card" data-q="q28">
+      <div class="q-num">Question 28</div>
+      <div class="q-label">Is there anything else you would like to share about your health or experiences in Finland?</div>
+      <textarea name="q28" placeholder="Any additional thoughts…" style="min-height:100px;"></textarea>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Submit</button>
+      <button type="button" class="btn-clear" onclick="clearForm()">Clear form</button>
+    </div>
+
+  </form>
+
+  <!-- Thank you screen -->
+  <div class="thankyou-card" id="thankYou">
+    <div class="icon">✅</div>
+    <h2>Thank you for participating!</h2>
+    <p>Your responses have been recorded. Your contribution is invaluable to understanding the social determinants of cardiometabolic health among foreign-origin ethnic communities in Finland.</p>
+    <br>
+    <p style="font-size:13px;"><strong>Principal Investigator of study:</strong> Daniel T. Etchi &nbsp;|&nbsp; <a href="mailto:danet@uef.fi" style="color:#1a73e8;">danet@uef.fi</a><br><strong>Affiliate:</strong> THL / University of Eastern Finland</p>
+    <button class="btn-another" onclick="resetForNextParticipant()">Submit another response</button>
+  </div>
+
+</div><!-- /form-container -->
+
+<script>
+  const TOTAL_SECTIONS = 10;
+
+  // ── QUESTION METADATA ──
+  const QUESTIONS = [
+    { name: 'q1',  label: 'About yourself & time in Finland' },
+    { name: 'q2',  label: 'Years living in Finland' },
+    { name: 'q3',  label: 'Life before Finland' },
+    { name: 'q4',  label: 'Life changes since moving' },
+    { name: 'q5',  label: 'Work/income/housing effects on health' },
+    { name: 'q6',  label: 'Challenges experienced in Finland (multi)' },
+    { name: 'q7',  label: 'Social/economic challenges or opportunities' },
+    { name: 'q8',  label: 'Understanding of CMDs' },
+    { name: 'q9',  label: 'Health information sources (multi)' },
+    { name: 'q10', label: 'Meaning of "being healthy"' },
+    { name: 'q11', label: 'Importance of illness prevention (1–5)' },
+    { name: 'q12', label: 'Motivators/discouragers for healthy behaviour' },
+    { name: 'q13', label: 'Change in eating habits' },
+    { name: 'q14', label: 'Barriers/enablers to healthy eating' },
+    { name: 'q15', label: 'Physical activity level' },
+    { name: 'q16', label: 'Environmental/social factors affecting activity' },
+    { name: 'q17', label: 'How stress affects health' },
+    { name: 'q18', label: 'Experienced discrimination in Finland' },
+    { name: 'q19', label: 'Impact of discrimination on health' },
+    { name: 'q20', label: 'Cultural/family influence on health behaviours' },
+    { name: 'q21', label: 'Community expectations around illness' },
+    { name: 'q22', label: 'Healthcare access experience' },
+    { name: 'q23', label: 'Healthcare experience rating (1–5)' },
+    { name: 'q24', label: 'Barriers/enablers to preventive services' },
+    { name: 'q25', label: 'Comfort discussing health with professionals' },
+    { name: 'q26', label: 'Recommendations for community health' },
+    { name: 'q27', label: 'What providers/policymakers should understand' },
+    { name: 'q28', label: 'Any other comments' },
+  ];
+
+  // ── STORAGE ──
+  const STORAGE_KEY = 'sdoh_survey_responses';
+
+  function loadResponses() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+
+  function saveResponse(entry) {
+    const all = loadResponses();
+    all.push(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  }
+
+  function updateResponseCount() {
+    const count = loadResponses().length;
+    document.getElementById('responseCount').textContent = count;
+    document.getElementById('btnDownload').disabled = count === 0;
+  }
+
+  // ── COLLECT FORM VALUES ──
+  function collectFormData() {
+    const entry = { submitted_at: new Date().toISOString() };
+    QUESTIONS.forEach(({ name }) => {
+      const els = document.querySelectorAll(`[name="${name}"]`);
+      if (!els.length) { entry[name] = ''; return; }
+      if (els[0].type === 'radio') {
+        const checked = [...els].find(e => e.checked);
+        entry[name] = checked ? checked.value : '';
+      } else if (els[0].type === 'checkbox') {
+        entry[name] = [...els].filter(e => e.checked).map(e => e.value).join(' | ');
+      } else {
+        entry[name] = els[0].value.trim();
+      }
+    });
+    return entry;
+  }
+
+  // ── CSV DOWNLOAD ──
+  function downloadCSV() {
+    const rows = loadResponses();
+    if (!rows.length) return;
+
+    const headers = ['Response #', 'Submitted At', ...QUESTIONS.map(q => q.label)];
+    const csvLines = [headers.map(escapeCSV).join(',')];
+
+    rows.forEach((row, i) => {
+      const line = [
+        i + 1,
+        row.submitted_at,
+        ...QUESTIONS.map(q => escapeCSV(row[q.name] || ''))
+      ].join(',');
+      csvLines.push(line);
+    });
+
+    const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `SDOH_CMD_Survey_Responses_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeCSV(val) {
+    const s = String(val).replace(/"/g, '""');
+    return /[",\n\r]/.test(s) ? `"${s}"` : s;
+  }
+
+  function clearAllResponses() {
+    if (confirm('Permanently delete all collected responses? This cannot be undone.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      updateResponseCount();
+    }
+  }
+
+  // ── PROGRESS ──
+  const sectionMap = {
+    q1: 1, q2: 1, q4: 2, q8: 3, q10: 4, q11: 4,
+    q13: 5, q15: 5, q17: 6, q20: 7,
+    q22: 8, q23: 8, q25: 8, q26: 9
+  };
+
+  function getSectionProgress() {
+    const filled = new Set();
+    Object.entries(sectionMap).forEach(([name, sec]) => {
+      const els = document.querySelectorAll(`[name="${name}"]`);
+      if (!els.length) return;
+      let ok = false;
+      if (els[0].type === 'radio') ok = [...els].some(e => e.checked);
+      else ok = els[0].value.trim() !== '';
+      if (ok) filled.add(sec);
+    });
+    return filled.size;
+  }
+
+  function updateProgress() {
+    const done = getSectionProgress();
+    const pct = Math.round((done / TOTAL_SECTIONS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = `${done} of ${TOTAL_SECTIONS} sections`;
+  }
+
+  document.getElementById('surveyForm').addEventListener('input', updateProgress);
+  document.getElementById('surveyForm').addEventListener('change', updateProgress);
+
+  // ── SUBMIT ──
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maqknpgg';
+
+  document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // 1. Validate required fields
+    const requiredNames = ['q1','q2','q4','q8','q10','q11','q13','q15','q17','q20','q22','q23','q25','q26'];
+    let firstError = null;
+    let allOk = true;
+
+    requiredNames.forEach(name => {
+      const card = document.querySelector(`[data-q="${name}"]`);
+      const els = document.querySelectorAll(`[name="${name}"]`);
+      let ok = false;
+      if (els[0].type === 'radio') ok = [...els].some(e => e.checked);
+      else ok = els[0].value.trim() !== '';
+      if (!ok) {
+        allOk = false;
+        card.classList.add('error');
+        if (!firstError) firstError = card;
+      } else {
+        card.classList.remove('error');
+      }
+    });
+
+    if (!allOk) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // 2. Show submitting state
+    const submitBtn = document.querySelector('.btn-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    // 3. Build FormData payload with readable field labels
+    const entry = collectFormData();
+    const formData = new FormData();
+    formData.append('_subject', 'New SDOH CMD Survey Response – ' + new Date().toLocaleString());
+    formData.append('_replyto', 'danet@uef.fi');
+    QUESTIONS.forEach(({ name, label }) => {
+      formData.append(label, entry[name] || '(not answered)');
+    });
+    formData.append('Submitted At', entry.submitted_at);
+
+    // 4. Send to Formspree via AJAX
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        // Also save locally as backup
+        saveResponse(entry);
+        updateResponseCount();
+
+        // Show thank you screen
+        document.getElementById('surveyForm').style.display = 'none';
+        document.querySelectorAll('.section-card, .required-note, .progress-wrap').forEach(el => el.style.display = 'none');
+        document.getElementById('thankYou').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const data = await response.json();
+        const msg = (data.errors || []).map(err => err.message).join(', ') || 'Submission failed. Please try again.';
+        showSubmitError(msg);
+      }
+    } catch (err) {
+      showSubmitError('Network error. Please check your connection and try again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+    }
+  });
+
+  function showSubmitError(msg) {
+    let errBox = document.getElementById('submitErrorBox');
+    if (!errBox) {
+      errBox = document.createElement('div');
+      errBox.id = 'submitErrorBox';
+      errBox.style.cssText = 'background:#fce8e6;color:#c5221f;border-radius:6px;padding:12px 18px;font-size:13.5px;margin-top:12px;border-left:4px solid #d93025;';
+      document.querySelector('.form-actions').after(errBox);
+    }
+    errBox.textContent = '⚠ ' + msg;
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Clear error on input
+  document.getElementById('surveyForm').addEventListener('input', function(e) {
+    const card = e.target.closest('.question-card');
+    if (card) card.classList.remove('error');
+  });
+  document.getElementById('surveyForm').addEventListener('change', function(e) {
+    const card = e.target.closest('.question-card');
+    if (card) card.classList.remove('error');
+  });
+
+  // ── RESET FOR NEXT PARTICIPANT ──
+  function resetForNextParticipant() {
+    document.getElementById('surveyForm').reset();
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('error'));
+    document.getElementById('surveyForm').style.display = 'block';
+    document.querySelectorAll('.section-card, .required-note, .progress-wrap').forEach(el => el.style.display = '');
+    document.getElementById('thankYou').style.display = 'none';
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── CLEAR FORM (single session) ──
+  function clearForm() {
+    if (confirm('Clear all your responses? This cannot be undone.')) {
+      document.getElementById('surveyForm').reset();
+      document.querySelectorAll('.question-card').forEach(c => c.classList.remove('error'));
+      updateProgress();
+    }
+  }
+
+  // ── INIT ──
+  updateResponseCount();
+</script>
+</body>
+</html>
